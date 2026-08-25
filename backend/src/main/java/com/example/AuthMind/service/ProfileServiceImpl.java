@@ -26,12 +26,12 @@ public class ProfileServiceImpl implements ProfileService {
     public ProfileResponse createprofile(ProfileRequest request) {
         UserEntity newProfile = convertToUserEntity(request);
 
-        // ✅ Corrected: "IF the email does NOT exist..."
+        // IF the email does NOT exist
         if (!userRepository.existsByEmail(request.getEmail())) {
             newProfile = userRepository.save(newProfile);
             return convertToProfileResponse(newProfile);
         }
-        // ✅ Corrected: "...ELSE throw a conflict error."
+        // ELSE throw a conflict error.
         throw new ResponseStatusException(HttpStatus.CONFLICT, "Email already exists.");
     }
 
@@ -47,7 +47,7 @@ public class ProfileServiceImpl implements ProfileService {
         UserEntity existingEntity= userRepository.findByEmail(email)
                 .orElseThrow(() -> new UsernameNotFoundException("user not found! "+ email));
 
-        //otp generation
+        //otp generation is here
         String otp =String.valueOf(ThreadLocalRandom.current().nextInt(100000, 1000000));
         //expiry time 24hours min
         long expirytime = System.currentTimeMillis()+(24 * 60 * 60 * 1000);
@@ -57,7 +57,7 @@ public class ProfileServiceImpl implements ProfileService {
         userRepository.save(existingEntity);
 
         try{
-            //reset otp email
+            //reset otp email is here
             emailService.sendResetOtpEmail(existingEntity.getEmail(), otp);
         }catch(Exception e){
             throw new RuntimeException("unable to send email;");
