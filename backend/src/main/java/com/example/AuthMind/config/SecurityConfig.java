@@ -59,7 +59,7 @@ public class SecurityConfig {
                 .addFilterBefore(jwtRequestFilter , UsernamePasswordAuthenticationFilter.class)
                 .exceptionHandling(ex -> ex.authenticationEntryPoint(customAuthenticationEntity));
                // .formLogin(AbstractHttpConfigurer::disable)
-               // .httpBasic(AbstractHttpConfigurer::disable); // ❌ disable basic auto
+               // .httpBasic(AbstractHttpConfigurer::disable); //  disable basic auto
         return http.build();
     }
 
