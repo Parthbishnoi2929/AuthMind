@@ -41,7 +41,7 @@ public class SecurityConfig {
                 .csrf(AbstractHttpConfigurer::disable)
                 .cors(Customizer.withDefaults()
 //                .headers(headers -> headers
-//                        .frameOptions(frameOptions -> frameOptions.disable()) // ✅ Correct syntax
+//                        .frameOptions(frameOptions -> frameOptions.disable()) // ✅ Correct syntax but not needed
                 )
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(
